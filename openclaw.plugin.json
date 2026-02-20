@@ -32,7 +32,33 @@
           "arousal": { "type": "number", "default": 5 }
         }
       },
-      "reflexThreshold": { "type": "number", "default": 95 }
+      "reflexThreshold": { "type": "number", "default": 95 },
+      "evolution": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "governance": { "type": "string", "enum": ["autonomous", "advisory", "supervised"], "default": "autonomous" },
+          "reflection": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "routine_batch_size": { "type": "number", "default": 20 },
+              "notable_batch_size": { "type": "number", "default": 2 },
+              "pivotal_immediate": { "type": "boolean", "default": true },
+              "min_interval_minutes": { "type": "number", "default": 5 }
+            }
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "conversation": { "type": "boolean", "default": true },
+              "moltbook": { "type": "boolean", "default": false },
+              "x": { "type": "boolean", "default": false }
+            }
+          }
+        }
+      }
     }
   },
   "uiHints": {
@@ -56,6 +82,22 @@
     "reflexThreshold": {
       "label": "Reflex Threshold",
       "help": "Need value (0-100) that triggers reflex lock blocking other tools"
+    },
+    "evolution.governance": {
+      "label": "Evolution Governance",
+      "help": "How autonomously should the agent evolve its SOUL.md?"
+    },
+    "evolution.reflection.routine_batch_size": {
+      "label": "Routine Reflection Batch",
+      "help": "How many routine experiences trigger a reflection"
+    },
+    "evolution.sources.moltbook": {
+      "label": "Source: Moltbook",
+      "help": "Enable fetching experiences from Moltbook social feed"
+    },
+    "evolution.sources.x": {
+      "label": "Source: X (Twitter)",
+      "help": "Enable fetching experiences from X social feed"
     }
   }
 }

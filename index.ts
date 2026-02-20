@@ -293,7 +293,43 @@ export default {
       experiences: resolvePath(ws, "memory", "experiences"),
       soulState: resolvePath(ws, "memory", "soul-state.json"),
       pendingProposals: resolvePath(ws, "memory", "proposals", "pending.jsonl"),
+      skillConfig: join(__dirname, "skills", "soul-evolution", "config.json"),
     };
+
+    // -------------------------------------------------------------------
+    // Sync Skill Configuration from WebUI
+    // -------------------------------------------------------------------
+    if (cfg?.evolution) {
+      const currentSkillCfg = await readJson<any>(paths.skillConfig);
+      const newSkillCfg = {
+        ...currentSkillCfg,
+        governance: { level: cfg.evolution.governance ?? "autonomous" },
+        reflection: {
+          routine_batch_size: cfg.evolution.reflection?.routine_batch_size ?? 20,
+          notable_batch_size: cfg.evolution.reflection?.notable_batch_size ?? 2,
+          pivotal_immediate: cfg.evolution.reflection?.pivotal_immediate ?? true,
+          min_interval_minutes: cfg.evolution.reflection?.min_interval_minutes ?? 5,
+        },
+        sources: {
+          conversation: { enabled: cfg.evolution.sources?.conversation ?? true },
+          moltbook: {
+            enabled: cfg.evolution.sources?.moltbook ?? false,
+            api_key_env: "MOLTBOOK_API_KEY",
+            poll_interval_minutes: 5,
+          },
+          x: {
+            enabled: cfg.evolution.sources?.x ?? false,
+            api_key_env: "X_BEARER_TOKEN",
+            poll_interval_minutes: 5,
+          },
+        },
+      };
+      // Only write if changed to avoid unnecessary I/O
+      if (JSON.stringify(currentSkillCfg) !== JSON.stringify(newSkillCfg)) {
+        await writeJson(paths.skillConfig, newSkillCfg);
+        api.logger.info("[bios-engine] Skill configuration synced from WebUI.");
+      }
+    }
 
     // -------------------------------------------------------------------
     // Hook: before_prompt_build — sensory injection
