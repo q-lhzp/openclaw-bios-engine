@@ -1,0 +1,13 @@
+{
+  "name": "openclaw-bios-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Biological simulation, metabolism, and sensory injection for embodied OpenClaw agents",
+  "license": "MIT",
+  "openclaw": {
+    "extensions": ["./index.ts"]
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.48"
+  }
+}

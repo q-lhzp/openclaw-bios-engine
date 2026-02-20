@@ -1,0 +1,61 @@
+{
+  "id": "openclaw-bios-engine",
+  "name": "Bios Engine",
+  "description": "Biological simulation, metabolism, and sensory injection for embodied agents",
+  "version": "1.0.0",
+  "skills": ["./skills/soul-evolution"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "workspacePath": { "type": "string" },
+      "language": { "type": "string", "enum": ["de", "en"], "default": "de" },
+      "modules": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "eros": { "type": "boolean", "default": false },
+          "cycle": { "type": "boolean", "default": false }
+        }
+      },
+      "metabolismRates": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hunger": { "type": "number", "default": 6 },
+          "thirst": { "type": "number", "default": 10 },
+          "energy": { "type": "number", "default": 4 },
+          "bladder": { "type": "number", "default": 8 },
+          "bowel": { "type": "number", "default": 3 },
+          "hygiene": { "type": "number", "default": 2 },
+          "stress": { "type": "number", "default": 3 },
+          "arousal": { "type": "number", "default": 5 }
+        }
+      },
+      "reflexThreshold": { "type": "number", "default": 95 }
+    }
+  },
+  "uiHints": {
+    "workspacePath": {
+      "label": "Workspace Path",
+      "placeholder": "/home/user/workspace",
+      "help": "Path to the agent workspace where SOUL.md and memory/ live"
+    },
+    "language": {
+      "label": "Injection Language",
+      "help": "Language for sensory descriptions (de/en)"
+    },
+    "modules.eros": {
+      "label": "Eros Engine",
+      "help": "Enable arousal simulation"
+    },
+    "modules.cycle": {
+      "label": "Cycle Simulation",
+      "help": "Enable 28-day hormonal cycle"
+    },
+    "reflexThreshold": {
+      "label": "Reflex Threshold",
+      "help": "Need value (0-100) that triggers reflex lock blocking other tools"
+    }
+  }
+}
