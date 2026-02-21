@@ -1,13 +1,19 @@
 {
-  "name": "openclaw-bios-engine",
+  "name": "project_genesis",
   "version": "1.0.0",
   "type": "module",
-  "description": "Biological simulation, metabolism, and sensory injection for embodied OpenClaw agents",
+  "description": "Project Genesis: The Human Lifecycle — Full biological, social, and economic human simulation for research and education.",
   "license": "MIT",
   "openclaw": {
     "extensions": ["./index.ts"]
   },
   "dependencies": {
     "@sinclair/typebox": "0.34.48"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.1.26"
+  },
+  "devDependencies": {
+    "openclaw": "*"
   }
 }

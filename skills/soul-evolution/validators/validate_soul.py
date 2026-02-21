@@ -123,15 +123,10 @@ def check_snapshot(core_bullets, snapshot_path):
             'message': f'New [CORE] bullet appeared: "{bullet[:80]}" (only users should add [CORE])'
         })
 
-    # Check for modifications (same prefix, different text)
-    for saved_b in saved:
-        prefix = saved_b[:30]
-        for curr_b in current:
-            if curr_b[:30] == prefix and curr_b != saved_b:
-                violations.append({
-                    'severity': 'CRITICAL',
-                    'message': f'[CORE] bullet MODIFIED:\n  Before: "{saved_b[:80]}"\n  After:  "{curr_b[:80]}"'
-                })
+    # Note: prefix-based modification detection is intentionally omitted.
+    # A modified [CORE] bullet already shows up as removed (CRITICAL) + added (WARNING)
+    # in the set-difference checks above. Prefix matching produced false-positives
+    # when two [CORE] bullets share a common prefix.
 
     return violations
 

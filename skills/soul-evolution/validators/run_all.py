@@ -24,6 +24,7 @@ import json
 import sys
 import os
 import subprocess
+import glob
 from datetime import date
 
 # Resolve paths
@@ -104,7 +105,6 @@ def main(workspace_root='.'):
     ref_dir = os.path.join(memory_dir, 'reflections')
     ref_results = []
     if os.path.isdir(ref_dir):
-        import glob
         for ref_file in sorted(glob.glob(os.path.join(ref_dir, 'REF-*.json')))[-5:]:
             r = run_validator(
                 'validate_reflection.py',
