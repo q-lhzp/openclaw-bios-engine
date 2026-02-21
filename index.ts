@@ -1,7 +1,11 @@
 import { Type } from "@sinclair/typebox";
 import type { OpenClawPluginApi } from "openclaw/plugin-sdk";
 import { promises as fs, existsSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 // ---------------------------------------------------------------------------
 // Types
@@ -276,7 +280,7 @@ export default {
   id: "openclaw-bios-engine",
   name: "Bios Engine",
 
-  register(api: OpenClawPluginApi) {
+  async register(api: OpenClawPluginApi) {
     const cfg = (api as any).pluginConfig as Partial<PluginConfig> | undefined;
     const ws = cfg?.workspacePath ?? api.config?.agents?.list?.[0]?.workspace ?? ".";
     const lang = cfg?.language ?? "de";
